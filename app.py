@@ -1,4 +1,4 @@
-from flask import Flask, render_template, url_for
+from flask import Flask, render_template, url_for, request
 
 app = Flask(__name__)
 
@@ -47,8 +47,12 @@ def home():
 
 @app.route("/jobs")
 def jobs():
-    return render_template("jobs.html", jobs_list=jobs_list)
-
+    query = request.args.get("q", "")
+    filtered_jobs = []
+    for job in jobs_list:
+        if query.lower() in job["title"].lower():
+            filtered_jobs.append(job)
+    return render_template("jobs.html", filtered_jobs=filtered_jobs)
 
 if __name__ == '__main__':
     app.run(debug=True)

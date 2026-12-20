@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+
+{% block content %}
+    <h1>This is the Job page!</h1>
+    <h3>Here are some jobs currently listed:</h3>
+    {% for job in jobs_list %}
+    <article>
+        <h3>{{ job.title }}</h3>
+        <p>{{ job.company }}</p>
+        <p>{{ job.location }}</p>
+        <small>{{ job.level }}</small>
+    </article>
+    {% endfor %}
+{% endblock content %}

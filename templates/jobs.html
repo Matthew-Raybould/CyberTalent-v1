@@ -3,8 +3,10 @@
 {% block content %}
     <h2>This is the Job page!</h2>
     <form>
-        <input type="search" name="q" placeholder="Search..." aria-label="Search site">
-        <button type="Submit">Search</button>
+        <div>
+            <input type="search" name="q" placeholder="Search..." aria-label="Search site">
+            <button type="Submit">Search</button>
+        </div>
     </form>
     {% if filtered_jobs %}
         {% for job in filtered_jobs %}
@@ -13,9 +15,20 @@
             <h3>Job: {{ job.title }}</h3>
             <p>Company: {{ job.company }}</p>
             <p>Location: {{ job.location }}</p>
+            <p>Link to Job: {{ job.applicationLink }}</p>
         </article>
         {% endfor %}
     {% else %}
         <p>No Jobs found Matching your search</p>
     {% endif %}
+    <div>
+        {% if page > 1 %}
+            <a href="{{ url_for('jobs', q=query, page=page - 1) }}">
+                Page {{ page - 1 }}</a>
+        {% endif %}
+        {% if total_pages > page %}
+            <a href="{{ url_for('jobs', q=query, page=page + 1) }}">
+                Page {{ page + 1 }}</a>
+        {% endif %}
+    </div>
 {% endblock content %}

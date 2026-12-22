@@ -1,4 +1,5 @@
 import json
+import math
 import requests
 
 url = "https://himalayas.app/jobs/api"
@@ -8,18 +9,26 @@ url = "https://himalayas.app/jobs/api"
 #location = locationRestrictions
 #job application link = applicationLink
 
-def fetch_jobs(limit=5):
+def fetch_jobs(limit=20, q="", page=1):
 
-    params = {
-    "limit": limit
-    }
+    if q == "":
+        url = "https://himalayas.app/jobs/api"
+        params = {"limit": limit}
+    else:
+        url = "https://himalayas.app/jobs/api/search"
+        params = {"q": q,
+                  "page": page}
 
     response = requests.get(url, params=params, timeout=15)
     response.raise_for_status()
-
     data = response.json()
 
     jobs = data["jobs"]
+    total_jobs = data.get("totalCount")
+    api_limit = data.get("limit")
+
+    total_pages = math.ceil(total_jobs / api_limit)
+
 
     cleaned_jobs = []
 
@@ -33,4 +42,4 @@ def fetch_jobs(limit=5):
 
         cleaned_jobs.append(clean_job)
 
-    return cleaned_jobs
+    return cleaned_jobs, total_pages

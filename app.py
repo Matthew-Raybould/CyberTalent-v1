@@ -12,15 +12,10 @@ def home():
 @app.route("/jobs")
 def jobs():
     query = request.args.get("q", "")
-    filtered_jobs = []
+    page = request.args.get("page", 1, type=int)
+    job_data, total_pages = fetch_jobs(q=query, page=page)
 
-    job_data = fetch_jobs()
-
-    for job in job_data:
-        if query.lower() in job["title"].lower():
-            filtered_jobs.append(job)
-    return render_template("jobs.html", filtered_jobs=filtered_jobs)
-
+    return render_template("jobs.html", filtered_jobs=job_data, query=query, page=page, total_pages=total_pages)
 
 if __name__ == '__main__':
     app.run(debug=True)
